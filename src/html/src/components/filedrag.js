@@ -6,6 +6,16 @@ export class FileDrop extends LitElement {
     @property()
     accessor label
 
+    // Optional download button next to the upload button
+    @property()
+    accessor downloadLabel
+
+    @property()
+    accessor downloadHref
+
+    @property()
+    accessor downloadName
+
     constructor() {
         super();
         this._projectedHTML = '';
@@ -33,6 +43,10 @@ export class FileDrop extends LitElement {
                     <input type="file" id="fileselect" name="fileselect[]" @change=${this._selectFiles} />
                 </label>
             </button>
+            ${this.downloadHref ? html`
+                <a class="mui-btn mui-btn--small mui-btn--primary" href="${this.downloadHref}"
+                   download="${this.downloadName ?? ''}">${this.downloadLabel ?? 'Download'}</a>
+            ` : ''}
             <div
                     class="drop-zone"
                     @dragover=${this._handleDragOver}
